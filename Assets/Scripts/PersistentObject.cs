@@ -9,9 +9,25 @@ public class PersistentObject : MonoBehaviour
     private string instancePrivateDebugText = "instance private";
     public string instancePublicDebugText = "instance public";
 
+    private static PersistentObject staticInstance = null;
+
+    public static PersistentObject GetInstnce()
+    {
+        return staticInstance;
+    }
+
     void Awake()
     {
+        if (staticInstance != null) 
+        
+        { 
+            Destroy(this . gameObject); 
+            return;
+        }
+
         DontDestroyOnLoad(gameObject);
+
+        staticInstance = this;
     }
 
     void Start()
@@ -54,6 +70,7 @@ public class PersistentObject : MonoBehaviour
     public void SetInstancePrivateText(string text)
     {
         instancePrivateDebugText = text;
+        staticPrivateDebugText = "xxx";
     }
 
 }

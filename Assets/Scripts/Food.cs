@@ -10,6 +10,7 @@ public class Food : MonoBehaviour
         {
             health.TakeDamage(attackPoint);
         }
-        Destroy(gameObject);
+        //Destroy(gameObject);
+        ProjectileObjectPool.staticInstnce.Return(this.gameObject);
     }
 }
